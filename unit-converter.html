@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Converter</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header>
+  <div class="masthead">
+    <div class="masthead-label">Measurement</div>
+    <div class="masthead-title">Unit <em>Converter</em></div>
+  </div>
+  <div class="header-date">
+    Length · Weight · Temperature
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="switchTab('length', this)">📏 Length</button>
+  <button class="tab-btn" onclick="switchTab('weight', this)">⚖️ Weight</button>
+  <button class="tab-btn" onclick="switchTab('temperature', this)">🌡 Temperature</button>
+</nav>
+
+<main>
+
+  <!-- LENGTH PANEL -->
+  <div class="panel active" id="panel-length">
+    <div class="panel-header">
+      <div class="panel-icon">📏</div>
+      <div class="panel-title">Length</div>
+      <div class="panel-subtitle">8 units · metric &amp; imperial</div>
+    </div>
+
+    <div class="converter-card">
+      <div class="converter-form">
+        <div class="field-group">
+          <label>Value</label>
+          <input type="number" id="len-value" placeholder="Enter value…" step="any">
+          <label style="margin-top:.5rem">From</label>
+          <select id="len-from">
+            <option value="mm">Millimeter (mm)</option>
+            <option value="cm">Centimeter (cm)</option>
+            <option value="m" selected>Meter (m)</option>
+            <option value="km">Kilometer (km)</option>
+            <option value="in">Inch (in)</option>
+            <option value="ft">Foot (ft)</option>
+            <option value="yd">Yard (yd)</option>
+            <option value="mi">Mile (mi)</option>
+          </select>
+        </div>
+
+        <div class="swap-col">
+          <button class="swap-btn" onclick="swapUnits('len-from','len-to')" title="Swap units">⇄</button>
+        </div>
+
+        <div class="field-group">
+          <label style="opacity:0">To</label>
+          <div style="height:2.5rem"></div>
+          <label>To</label>
+          <select id="len-to">
+            <option value="mm">Millimeter (mm)</option>
+            <option value="cm">Centimeter (cm)</option>
+            <option value="m">Meter (m)</option>
+            <option value="km">Kilometer (km)</option>
+            <option value="in">Inch (in)</option>
+            <option value="ft" selected>Foot (ft)</option>
+            <option value="yd">Yard (yd)</option>
+            <option value="mi">Mile (mi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="error-msg" id="len-error">Please enter a valid number.</div>
+      <button class="convert-btn" onclick="convertLength()">Convert →</button>
+
+      <div class="result-box" id="len-result">
+        <div class="result-label">Result</div>
+        <div class="result-equation" id="len-equation"></div>
+        <div class="result-value" id="len-output"></div>
+      </div>
+    </div>
+
+    <div class="reference-section">
+      <div class="reference-heading">Quick Reference</div>
+      <div class="ref-grid" id="len-ref"></div>
+    </div>
+  </div>
+
+  <!-- WEIGHT PANEL -->
+  <div class="panel" id="panel-weight">
+    <div class="panel-header">
+      <div class="panel-icon">⚖️</div>
+      <div class="panel-title">Weight</div>
+      <div class="panel-subtitle">5 units · metric &amp; imperial</div>
+    </div>
+
+    <div class="converter-card">
+      <div class="converter-form">
+        <div class="field-group">
+          <label>Value</label>
+          <input type="number" id="wt-value" placeholder="Enter value…" step="any">
+          <label style="margin-top:.5rem">From</label>
+          <select id="wt-from">
+            <option value="mg">Milligram (mg)</option>
+            <option value="g">Gram (g)</option>
+            <option value="kg" selected>Kilogram (kg)</option>
+            <option value="oz">Ounce (oz)</option>
+            <option value="lb">Pound (lb)</option>
+          </select>
+        </div>
+
+        <div class="swap-col">
+          <button class="swap-btn" onclick="swapUnits('wt-from','wt-to')" title="Swap units">⇄</button>
+        </div>
+
+        <div class="field-group">
+          <label style="opacity:0">To</label>
+          <div style="height:2.5rem"></div>
+          <label>To</label>
+          <select id="wt-to">
+            <option value="mg">Milligram (mg)</option>
+            <option value="g">Gram (g)</option>
+            <option value="kg">Kilogram (kg)</option>
+            <option value="oz">Ounce (oz)</option>
+            <option value="lb" selected>Pound (lb)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="error-msg" id="wt-error">Please enter a valid number.</div>
+      <button class="convert-btn" onclick="convertWeight()">Convert →</button>
+
+      <div class="result-box" id="wt-result">
+        <div class="result-label">Result</div>
+        <div class="result-equation" id="wt-equation"></div>
+        <div class="result-value" id="wt-output"></div>
+      </div>
+    </div>
+
+    <div class="reference-section">
+      <div class="reference-heading">Quick Reference</div>
+      <div class="ref-grid" id="wt-ref"></div>
+    </div>
+  </div>
+
+  <!-- TEMPERATURE PANEL -->
+  <div class="panel" id="panel-temperature">
+    <div class="panel-header">
+      <div class="panel-icon">🌡</div>
+      <div class="panel-title">Temperature</div>
+      <div class="panel-subtitle">3 scales · C · F · K</div>
+    </div>
+
+    <div class="converter-card">
+      <div class="converter-form">
+        <div class="field-group">
+          <label>Value</label>
+          <input type="number" id="tmp-value" placeholder="Enter value…" step="any">
+          <label style="margin-top:.5rem">From</label>
+          <select id="tmp-from">
+            <option value="C" selected>Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+
+        <div class="swap-col">
+          <button class="swap-btn" onclick="swapUnits('tmp-from','tmp-to')" title="Swap units">⇄</button>
+        </div>
+
+        <div class="field-group">
+          <label style="opacity:0">To</label>
+          <div style="height:2.5rem"></div>
+          <label>To</label>
+          <select id="tmp-to">
+            <option value="C">Celsius (°C)</option>
+            <option value="F" selected>Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="error-msg" id="tmp-error">Please enter a valid number.</div>
+      <button class="convert-btn" onclick="convertTemperature()">Convert →</button>
+
+      <div class="result-box" id="tmp-result">
+        <div class="result-label">Result</div>
+        <div class="result-equation" id="tmp-equation"></div>
+        <div class="result-value" id="tmp-output"></div>
+      </div>
+    </div>
+
+    <div class="reference-section">
+      <div class="reference-heading">Quick Reference</div>
+      <div class="ref-grid" id="tmp-ref"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Unit Converter · Length · Weight · Temperature · All conversions calculated client-side</footer>
+
+<script src="./main.js"></script>
+</body>
+</html>
